@@ -143,3 +143,49 @@ code, pre, .font-mono {
     padding: 14px 12px !important;
   }
 }
+
+/* Accesibilidad WCAG 2.2 AA: Skip link, :focus-visible y prefers-reduced-motion */
+.skip-to-content {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background-color: #191C21;
+  color: #FAF8F3;
+  border: 2px solid #FF5500;
+  font-family: var(--font-mono-tech), monospace;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 8px 24px rgba(25, 28, 33, 0.25);
+  transition: top 0.15s ease;
+}
+
+.skip-to-content:focus {
+  top: 16px;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #FF5500;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee,
+  .animate-pulse,
+  .animate-bounce,
+  .animate-spin {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

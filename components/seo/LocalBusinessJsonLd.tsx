@@ -1,4 +1,5 @@
 import { SITE_URL, BRAND_NAME, BRAND_COLOR } from "@/lib/seo";
+import { WORKSHOP_EMAIL, WORKSHOP_WHATSAPP } from "@/lib/site-config";
 
 /**
  * Datos estructurados JSON-LD con schema.org.
@@ -23,8 +24,8 @@ export function LocalBusinessJsonLd() {
     "priceRange": "$$",
     "currenciesAccepted": "ARS",
     "paymentAccepted": "Efectivo, transferencia, Mercado Pago",
-    "telephone": "+5493410000000",
-    "email": "taller@chispa32.com",
+    "telephone": `+${WORKSHOP_WHATSAPP}`,
+    "email": WORKSHOP_EMAIL,
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Rosario",

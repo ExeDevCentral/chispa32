@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useTicketStore } from "@/lib/ticket-store";
 import { useCurrentUser } from "@/lib/auth";
 import { uploadPhotoFile } from "@/lib/supabase-service";
+import { isAllowedWorkType } from "@/lib/bench-diagnostics";
 import { TicketPriority } from "@/types";
 import { Wrench, UploadCloud, ArrowLeft, MapPin, Phone, Image as ImageIcon, X } from "lucide-react";
 import Link from "next/link";
@@ -17,6 +18,9 @@ function TicketForm() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const initialPackage = searchParams.get("paquete") || "";
+  const initialSymptom = searchParams.get("sintoma") || "";
+  const initialWorkTypeParam = searchParams.get("trabajo");
+  const initialChipParam = searchParams.get("chip") || "";
 
   const [loading, setLoading] = useState(false);
   const [uploadingFile, setUploadingFile] = useState(false);
@@ -28,13 +32,19 @@ function TicketForm() {
     nombre: isAuthLoading ? "" : userName || "",
     email: isAuthLoading ? "" : userEmail || "",
     whatsapp: "",
-    tipo_chip: "ESP32-WROOM-32",
-    tipo_trabajo: "flasheo",
+    tipo_chip: initialChipParam || "ESP32-WROOM-32",
+    tipo_trabajo: (isAllowedWorkType(initialWorkTypeParam)
+      ? initialWorkTypeParam
+      : "flasheo") as string,
     marca_dispositivo: "Espressif",
     origen: "web",
     modo_servicio: "presencial",
-    titulo: initialPackage ? `Solicitud: ${initialPackage}` : "",
-    descripcion: "",
+    titulo: initialPackage
+      ? `Solicitud: ${initialPackage}`
+      : initialSymptom,
+    descripcion: initialSymptom
+      ? `Síntoma reportado desde banco de diagnóstico: ${initialSymptom}`
+      : "",
     prioridad: "media" as TicketPriority,
   });
 

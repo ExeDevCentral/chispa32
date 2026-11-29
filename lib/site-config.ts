@@ -2,9 +2,9 @@
 export const WORKSHOP_WHATSAPP =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "5493410000000";
 
-/** URL del sitio — configurar cuando tengas dominio */
+/** URL del sitio — fallback a producción en Vercel */
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://chispa32.vercel.app";
 
 /** Email de contacto del taller */
 export const WORKSHOP_EMAIL =

@@ -110,17 +110,20 @@ export function Navbar() {
 
         {/* Mobile menu toggle */}
         <button
+          type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
           className="md:hidden p-2 rounded-lg bg-[#EAE3D5] border border-[#D0C7B6] text-[#191C21]"
-          aria-label="Menu"
+          aria-label={mobileOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-workshop-nav"
         >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {mobileOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
         </button>
       </div>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden bg-[#FAF8F3] px-4 py-6 space-y-4 font-mono">
+        <div id="mobile-workshop-nav" className="md:hidden bg-[#FAF8F3] px-4 py-6 space-y-4 font-mono">
           <nav className="flex flex-col space-y-3 text-[#332D24] font-bold text-xs uppercase">
             <Link
               href="/#servicios"

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Cpu, AlertTriangle, CheckCircle, Terminal, ArrowRight, Sparkles, RefreshCw } from "lucide-react";
+import { Cpu, CheckCircle, Terminal, ArrowRight, Sparkles } from "lucide-react";
 
 interface DiagnosticCase {
   id: string;

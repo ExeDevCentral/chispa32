@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Wrench, ArrowRight, ShieldCheck, Zap, Terminal, Activity, CheckSquare, Gauge } from "lucide-react";
+import { Wrench, ArrowRight, ShieldCheck, Terminal, CheckSquare } from "lucide-react";
 import { whatsappUrl } from "@/lib/site-config";
+import { BenchMonitor } from "@/components/marketing/BenchMonitor";
 
 export function Hero() {
   return (
@@ -58,31 +59,8 @@ export function Hero() {
             </a>
           </div>
 
-          {/* Tarjeta de Banco de Pruebas (Osciloscopio / Monitor Serial Físico) */}
-          <div className="mt-12 w-full max-w-2xl bg-[#191C21] border-4 border-[#2D323B] rounded-xl p-5 shadow-xl text-left font-mono text-xs text-[#EAE3D5] relative">
-            
-            {/* Header del instrumento */}
-            <div className="flex items-center justify-between border-b border-[#343A46] pb-3 mb-3 text-[11px]">
-              <div className="flex items-center gap-2 text-[#9FA6B2]">
-                <Gauge className="w-4 h-4 text-[#FF5500]" />
-                <span className="font-bold text-[#FAF8F3]">BANCO_PRUEBAS_01 // UART 115200 BAUD</span>
-              </div>
-              <span className="text-[#38D39F] font-bold bg-[#1C3329] px-2 py-0.5 rounded text-[10px] border border-[#235840]">
-                VOLTAJE VIN: 5.04V [OK]
-              </span>
-            </div>
-
-            {/* Readout de banco */}
-            <div className="space-y-1 text-[11px] sm:text-xs">
-              <p className="text-[#8C94A0]">&gt; Conectando sonda lógica a GPIO0 / EN / TX0 / RX0...</p>
-              <p className="text-[#FFB300]">&gt; Chip ID detectado: ESP32-D0WD-V3 (4MB Flash SPI)</p>
-              <p className="text-[#FF6B6B] font-bold">&gt; ERROR SÍNTOMA: Bootloader checksum mismatch / Crash 0x10 (RTCWDT)</p>
-              <p className="text-[#FAF8F3] bg-[#2D323B] p-2 rounded my-2 border-l-2 border-[#FF5500]">
-                🔧 <strong className="text-[#FF9E79]">ACCIÓN TALLER CHISPA32:</strong> Erase físico de particiones flash → Carga de bootloader limpio con esptool → Calibración de strapping pins.
-              </p>
-              <p className="text-[#38D39F] font-bold">&gt; RESULTADO: Placa 100% recuperada y validada en banco.</p>
-            </div>
-          </div>
+          {/* Tarjeta de Banco de Pruebas Interactivo (Monitor Serial + Sonda Lógica) */}
+          <BenchMonitor />
 
           {/* Badges de Garantía de Taller */}
           <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-3xl pt-6 text-[#524B3E] text-xs sm:text-sm font-mono font-bold">

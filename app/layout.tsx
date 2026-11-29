@@ -105,6 +105,9 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}>
       <body className="min-h-screen flex flex-col bg-workshop-surface text-[#191C21] selection:bg-[#FF5500] selection:text-white font-sans">
+        <a href="#contenido-principal" className="skip-to-content">
+          Saltar al contenido principal
+        </a>
         <EnergyGridBgLight />
 
         {/* All content sits above the canvas */}
@@ -124,7 +127,7 @@ export default function RootLayout({
         </div>
 
         <Navbar />
-        <main className="flex-1 pb-24 md:pb-0">
+        <main id="contenido-principal" tabIndex={-1} className="flex-1 pb-24 md:pb-0 focus:outline-none">
           {children}
         </main>
         <Footer />

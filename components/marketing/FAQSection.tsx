@@ -58,17 +58,24 @@ export function FAQSection() {
         <div className="space-y-3 font-sans">
           {WORKSHOP_FAQS.map((faq, idx) => {
             const isOpen = openIndex === idx;
+            const buttonId = `faq-trigger-${idx}`;
+            const panelId = `faq-panel-${idx}`;
             return (
               <div
                 key={idx}
                 className="bg-[#FAF8F3] border-2 border-[#D6CEC0] rounded-xl overflow-hidden transition-colors"
               >
                 <button
+                  type="button"
+                  id={buttonId}
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
                   onClick={() => toggle(idx)}
                   className="w-full p-5 text-left flex items-center justify-between gap-4 text-[#191C21] hover:text-[#FF5500] transition-colors"
                 >
                   <span className="font-bold text-sm sm:text-base">{faq.q}</span>
                   <ChevronDown
+                    aria-hidden="true"
                     className={`w-5 h-5 text-[#8C8474] shrink-0 transition-transform duration-200 ${
                       isOpen ? "rotate-180 text-[#FF5500]" : ""
                     }`}
@@ -76,7 +83,12 @@ export function FAQSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#595245] border-t border-[#EAE3D5] leading-relaxed">
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#595245] border-t border-[#EAE3D5] leading-relaxed"
+                  >
                     {faq.a}
                   </div>
                 )}
