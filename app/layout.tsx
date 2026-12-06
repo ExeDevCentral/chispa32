@@ -5,6 +5,7 @@ import { Navbar } from "@/components/ui/Navbar";
 import { Footer } from "@/components/ui/Footer";
 import { WhatsAppFloat } from "@/components/marketing/WhatsAppFloat";
 import { EnergyGridBgLight } from "@/components/ui/EnergyGridBgLight";
+import { NoiseOverlay } from "@/src/components/fx";
 import {
   BRAND_NAME,
   SITE_URL,
@@ -108,6 +109,7 @@ export default function RootLayout({
         <a href="#contenido-principal" className="skip-to-content">
           Saltar al contenido principal
         </a>
+        <NoiseOverlay />
         <EnergyGridBgLight />
 
         {/* All content sits above the canvas */}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Wrench, ArrowRight, ShieldCheck, Terminal, CheckSquare } from "lucide-react";
 import { whatsappUrl } from "@/lib/site-config";
 import { BenchMonitor } from "@/components/marketing/BenchMonitor";
+import { DecodeText, Magnetic } from "@/src/components/fx";
 
 export function Hero() {
   return (
@@ -21,7 +22,7 @@ export function Hero() {
           {/* Badge Stamped estilo etiqueta técnica de taller */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded bg-[#EAE3D5] border-2 border-[#C8BFA8] text-[#191C21] text-xs font-mono font-bold mb-6 uppercase tracking-wider shadow-sm">
             <span className="w-2.5 h-2.5 bg-[#FF5500] rounded-sm" />
-            Servicio Técnico Embebido • Reparación & Reflasheo en Rosario
+            <DecodeText text="Servicio Técnico Embebido • Reparación & Reflasheo en Rosario" />
           </div>
 
           {/* Heading Principal */}
@@ -39,14 +40,16 @@ export function Hero() {
 
           {/* Botones de Acción de Taller */}
           <div className="mt-8 flex flex-col sm:flex-row gap-4 w-full sm:w-auto font-mono">
-            <Link
-              href="/panel/nuevo-ticket"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-[#FF5500] hover:bg-[#E64D00] text-white font-bold text-sm sm:text-base transition-all shadow-md hover:-translate-y-0.5 uppercase tracking-wider border border-[#D94800]"
-            >
-              <Wrench className="w-5 h-5 -rotate-45" />
-              Ingresar Placa a Taller
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <Magnetic className="w-full sm:w-auto">
+              <Link
+                href="/panel/nuevo-ticket"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-[#FF5500] hover:bg-[#E64D00] text-white font-bold text-sm sm:text-base transition-all shadow-md hover:-translate-y-0.5 uppercase tracking-wider border border-[#D94800]"
+              >
+                <Wrench className="w-5 h-5 -rotate-45" />
+                Ingresar Placa a Taller
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </Magnetic>
 
             <a
               href={whatsappUrl("Hola Chispa32 — tengo una placa ESP32 con problemas para revisar en taller")}

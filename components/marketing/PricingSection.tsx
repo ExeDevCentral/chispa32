@@ -6,6 +6,7 @@ import { Check, Wrench, ShieldCheck, Clock } from "lucide-react";
 import { formatCurrencyARS } from "@/lib/utils";
 import { WorkshopPrice } from "@/types";
 import { getWorkshopPrices, INITIAL_PRICES } from "@/lib/supabase-service";
+import { SpotlightCard } from "@/src/components/fx";
 
 export function PricingSection() {
   const [prices, setPrices] = useState<WorkshopPrice[]>(INITIAL_PRICES);
@@ -38,8 +39,9 @@ export function PricingSection() {
         {/* Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch font-sans">
           {prices.map((tier) => (
-            <div
+            <SpotlightCard
               key={tier.id}
+              style={{ overflow: "visible" }}
               className={`rounded-xl p-8 flex flex-col justify-between transition-all duration-200 ${
                 tier.highlight
                   ? "bg-[#FAF8F3] border-4 border-[#FF5500] shadow-xl relative scale-100 lg:-translate-y-2"
@@ -101,7 +103,7 @@ export function PricingSection() {
                   Solicitar este trabajo
                 </Link>
               </div>
-            </div>
+            </SpotlightCard>
           ))}
         </div>
 

@@ -1,9 +1,14 @@
 @import "tailwindcss";
+@import "../src/styles/fx-surfaces.css";
 
 @layer base {
   :root {
     --font-industrial: "Space Grotesk", sans-serif;
     --font-mono-tech: "JetBrains Mono", monospace;
+    --fx-accent: #FF5500;
+    --fx-accent-soft: rgba(255, 85, 0, 0.12);
+    --fx-spotlight-inner: rgba(255, 85, 0, 0.08);
+    --fx-spotlight-border: rgba(255, 85, 0, 0.42);
   }
 }
 

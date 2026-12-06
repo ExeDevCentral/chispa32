@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Wrench, Home, Code2, Wifi, Cpu, Lightbulb, ArrowRight, Check } from "lucide-react";
+import { SpotlightCard } from "@/src/components/fx";
 
 const WORKSHOP_SERVICES = [
   {
@@ -100,7 +101,7 @@ export function ServicesGrid() {
             const Icon = srv.icon;
 
             return (
-              <div 
+              <SpotlightCard
                 key={idx}
                 className="bg-[#F3EFE6] border-2 border-[#D6CEC0] hover:border-[#FF5500] rounded-xl p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between group"
               >
@@ -145,7 +146,7 @@ export function ServicesGrid() {
                     Ingresar orden para este trabajo <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
-              </div>
+              </SpotlightCard>
             );
           })}
         </div>

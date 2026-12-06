@@ -8,6 +8,7 @@ import {
   buildBenchTicketHref,
   type PinState,
 } from "@/lib/bench-diagnostics";
+import { BorderBeam } from "@/src/components/fx";
 
 function pinBadgeClasses(state: PinState): string {
   switch (state) {
@@ -32,7 +33,8 @@ export function BenchMonitor() {
       : "text-[#FF6B6B] bg-[#331C1C] border-[#5E2828]";
 
   return (
-    <div className="mt-12 w-full max-w-2xl bg-[#191C21] border-4 border-[#2D323B] rounded-xl shadow-xl text-left font-mono text-xs text-[#EAE3D5] overflow-hidden">
+    <div className="relative mt-12 w-full max-w-2xl bg-[#191C21] border-4 border-[#2D323B] rounded-xl shadow-xl text-left font-mono text-xs text-[#EAE3D5] overflow-hidden fx-hairline fx-inner-highlight">
+      <BorderBeam color="#FF5500" />
       {/* Header del instrumento */}
       <div className="px-5 pt-4 pb-3 border-b border-[#343A46] flex flex-wrap items-center justify-between gap-2 text-[11px]">
         <div className="flex items-center gap-2 text-[#9FA6B2]">
